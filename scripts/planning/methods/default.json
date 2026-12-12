@@ -1,0 +1,6 @@
+{
+  "id": "default",
+  "extends": "_base",
+  "name": "Half-Marathon Backwards Periodization (Default)",
+  "description": "Content-first four-phase plan counted backwards from the A race: pure easy rebuild, intro (fartleks <= 2' + heavy gym), general strength-endurance (II Z, hills, CROSS, flat longs), and a 7-8 week specific HM block + taper."
+}

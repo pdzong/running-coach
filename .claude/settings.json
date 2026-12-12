@@ -3,8 +3,11 @@
     "allow": [
       "Bash(py -3 scripts/analysis/report.py:*)",
       "Bash(py -3 scripts/analysis/build_dataset.py:*)",
+      "Bash(py -3 scripts/analysis/fetch_weather.py:*)",
       "Bash(py -3 scripts/fetch_polar.py:*)",
       "Bash(py -3 scripts/backup_athlete.py:*)",
+      "Bash(py -3 scripts/planning/harness.py:*)",
+      "Bash(py -3 -m unittest discover:*)",
       "Read(athlete/**)",
       "Edit(athlete/**)"
     ],

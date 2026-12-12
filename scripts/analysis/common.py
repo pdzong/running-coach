@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 POLAR_DIR = ROOT / "data" / "polar"
 ANALYSIS_DIR = ROOT / "data" / "analysis"
+WEATHER_FILE = ANALYSIS_DIR / "weather.json"
 DETAILS_DIR = POLAR_DIR / "details"
 TARGETS_FILE = POLAR_DIR / "targets" / "targets.json"
 ATHLETE_DIR = ROOT / "athlete"

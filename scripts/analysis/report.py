@@ -25,6 +25,7 @@ from common import (
     POLAR_DIR,
     RACE_DISTANCES,
     TARGETS_FILE,
+    WEATHER_FILE,
     clock,
     is_run,
     load_json,
@@ -36,6 +37,7 @@ from common import (
     zone_bounds,
     zone_of,
 )
+from fetch_weather import format_weather, format_weather_short
 
 # Minimum average heart rate over a best segment, as a share of max, for a race-level effort.
 RACE_HR_SHARE = {"5k": 0.89, "10k": 0.875, "HM": 0.86, "M": 0.80}
@@ -207,6 +209,7 @@ def describe_phases(phases: list[dict], indent: str = "    ") -> list[str]:
 
 def cmd_session(args, profile) -> None:
     hr_max = profile["hr_max"]
+    weather_cache = load_json(WEATHER_FILE, default={})
     matches = [s for s in sessions() if s["start"].startswith(args.date)]
     if not matches:
         raise SystemExit(f"No session on {args.date}. Run build_dataset.py if it was synced recently.")
@@ -215,6 +218,8 @@ def cmd_session(args, profile) -> None:
         print(f"\n{s['start'][:16]}  {s['sport']}/{s.get('sub_sport')}  {km:.2f} km  moving {clock(s['timer_s'] or 0)}  "
               f"elapsed {clock(s['elapsed_s'] or 0)}  pace {pace(s['avg_speed'])}  hr {s['avg_hr']}/{s['max_hr']}  "
               f"ascent {s.get('ascent')} m  file {s['file']}")
+        if s["file"] in weather_cache:
+            print(f"  weather: {format_weather(weather_cache[s['file']])}")
         if len(matches) > 1 and not args.all:
             print(f"  ({len(matches)} sessions that day; use --index N or --all)")
         zones = collections.Counter()
@@ -267,6 +272,7 @@ def cmd_session(args, profile) -> None:
 
 def cmd_plan(args, profile) -> None:
     payload = load_json(TARGETS_FILE, default={"events": [], "targets": {}})
+    weather_cache = load_json(WEATHER_FILE, default={})
     if not payload["events"]:
         raise SystemExit("No planned targets saved. Run: py -3 scripts/fetch_polar.py targets")
     first = date.fromisoformat(args.start) if args.start else date.today() - timedelta(days=7)
@@ -298,9 +304,11 @@ def cmd_plan(args, profile) -> None:
                     print(line)
         for s in completed:
             names = completed_target_names(s["file"])
+            w_str = f"  [{format_weather_short(weather_cache[s['file']])}]" if s["file"] in weather_cache else ""
             print(f"  done {s['sport']}: {(s['distance_m'] or 0) / 1000:.1f} km, {clock(s['timer_s'] or 0)}, "
                   f"pace {pace(s['avg_speed'])}, hr {s['avg_hr']}"
-                  + (f"  (target: {'; '.join(names)})" if names else ""))
+                  + (f"  (target: {'; '.join(names)})" if names else "")
+                  + w_str)
         day += timedelta(days=1)
 
 
