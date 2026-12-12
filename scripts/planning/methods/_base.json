@@ -1,0 +1,217 @@
+{
+  "id": "_base",
+  "name": "Shared base (not a method)",
+  "layout": {
+    "before": [["taper", 1], ["specific", 6], ["general", 4], ["intro", 3]],
+    "after": [["recovery", 2], ["block10k", 6]],
+    "fill": "easy"
+  },
+  "labels": {
+    "easy": "Spokojne bieganie",
+    "intro": "Wprowadzenie",
+    "general": "Praca wydolnościowa",
+    "specific": "Blok specyficzny HM",
+    "taper": "Taper",
+    "race": "Start A",
+    "recovery": "Regeneracja",
+    "block10k": "Blok 10 km"
+  },
+  "phase_focus": {
+    "easy": "Tylko tlen i przebieżki — odbudowa rytmu i objętości przed bodźcami",
+    "intro": "Wprowadzenie: zabawy biegowe do 2', ciężka siłownia, długie wybiegania na płasko",
+    "general": "Wytrzymałość siłowo-tlenowa bez specyfiki: II zakres, podbiegi, CROSS, długie biegi",
+    "specific": "Blok specyficzny (7-8 tyg. z taperem): próg, VO2max, zmiany tempa, tempo HM i BNP",
+    "taper": "Taper: objętość w dół, intensywność zostaje ostra",
+    "race": "Tydzień startowy",
+    "recovery": "Regeneracja po starcie A",
+    "block10k": "Blok pod 10 km: szybkość VO2max, odcinki progowe i starty kontrolne"
+  },
+  "content_first": true,
+  "easy_minutes": [35, 70],
+  "easy_days": {
+    "easy":     {"tue": 45, "wed": 55, "thu": 55, "fri": 45, "sat": 50},
+    "intro":    {"tue": 50, "wed": 55, "thu": 55, "fri": 45, "sat": 50},
+    "general":  {"tue": 50, "wed": 55, "thu": 55, "fri": 45, "sat": 50},
+    "specific": {"tue": 50, "wed": 55, "thu": 55, "fri": 45, "sat": 50},
+    "taper":    {"tue": 40, "wed": 45, "thu": 40, "fri": 35, "sat": 40},
+    "recovery": {"tue": 40, "wed": 40, "thu": 45, "fri": 35, "sat": 40},
+    "block10k": {"tue": 45, "wed": 50, "thu": 50, "fri": 40, "sat": 45}
+  },
+  "gym_notes": {
+    "easy":     "Opcjonalnie — mobilność i technika bez ciężarów.",
+    "intro":    "Siłownia z dużym obciążeniem (siła maksymalna / podstawowe wzorce).",
+    "general":  "Siłownia: siła biegowa i stabilizacja, solidne obciążenie.",
+    "specific": "Siłownia podtrzymująca — mniej serii, dynamicznie, bez zakwaszania nóg przed akcentem.",
+    "taper":    "Lekka aktywacja / mobilność albo wolne przed startem.",
+    "recovery": "Lekki powrót na siłownię, technika i mobilność.",
+    "block10k": "Siłownia dynamiczna / podtrzymująca (45')."
+  },
+  "lighter_weeks": {"general": [0], "specific": [0]},
+  "lighter_scale": 0.8,
+  "runs": {
+    "easy": 5,
+    "intro": 5,
+    "general": 5,
+    "specific": [5, 6, 6, 6, 6, 6],
+    "taper": 5,
+    "recovery": [4, 5],
+    "block10k": 5
+  },
+  "frame": {
+    "mon": "gym",
+    "tue": "easy_strides",
+    "wed": "q1",
+    "thu": "easy",
+    "fri": "easy_opt",
+    "sat": "q2",
+    "sun": "long"
+  },
+  "strides_phases": ["easy", "intro", "general"],
+  "ladders": {
+    "q1": {
+      "easy": [null],
+      "intro": [
+        {"t": "zb", "reps": 12, "on": 50, "off": 130},
+        {"t": "zb", "reps": 12, "on": 60, "off": 120},
+        {"t": "zb_ladder", "sets": 4}
+      ],
+      "general": [
+        {"t": "cont", "km": 8, "intensity": "iiz", "title": "II Z 8 KM"},
+        {"t": "cont", "km": 10, "intensity": "iiz", "title": "II Z 10 KM"},
+        {"t": "hill_reps", "reps": 10, "dur": 90},
+        {"t": "prog", "reps": 10, "dist": 600}
+      ],
+      "specific": [
+        {"t": "prog", "reps": 8, "dist": 1000},
+        {"t": "vo2", "reps": 12, "dist": 600},
+        {"t": "vo2", "reps": 7, "dist": 1000},
+        {"t": "vo2", "reps": 5, "dist": 1200},
+        {"t": "tempo_reps", "reps": 3, "km": 4, "rec": 400},
+        {"t": "prog", "reps": 4, "dist": 1800}
+      ],
+      "taper": [
+        {"t": "prog", "reps": 10, "dist": 700}
+      ],
+      "block10k": [
+        {"t": "vo2", "reps": 10, "dist": 500},
+        {"t": "vo2", "reps": 12, "dist": 600},
+        {"t": "vo2", "reps": 8, "dist": 800},
+        {"t": "prog", "reps": 5, "dist": 1000},
+        {"t": "vo2", "reps": 6, "dist": 1000},
+        {"t": "prog", "reps": 5, "dist": 1000}
+      ]
+    },
+    "q2": {
+      "easy": [null],
+      "intro": [
+        null,
+        {"t": "cross", "minutes": 30},
+        {"t": "cross", "minutes": 30, "sprints": 6}
+      ],
+      "general": [
+        {"t": "cross", "minutes": 30},
+        {"t": "upflat", "minutes": 30},
+        {"t": "cross", "minutes": 35, "sprints": 6},
+        {"t": "upflat", "minutes": 35, "final_up": true}
+      ],
+      "specific": [
+        {"t": "cross", "minutes": 30},
+        {"t": "prog", "reps": 3, "dist": 3000, "rec": 400},
+        {"t": "alt", "reps": 5, "on": 1000, "off": 1200},
+        {"t": "alt", "reps": 6, "on": 800, "off": 1200},
+        {"t": "alt", "reps": 6, "on": 800, "off": 1200},
+        {"t": "prog", "reps": 5, "dist": 1500}
+      ],
+      "taper": [
+        {"t": "tempo_reps", "reps": 4, "km": 2, "rec": 400}
+      ],
+      "block10k": [
+        {"t": "cross", "minutes": 30, "sprints": 6},
+        {"t": "prog", "reps": 10, "dist": 700},
+        {"t": "zb", "reps": 12, "on": 60, "off": 120},
+        {"t": "cross", "minutes": 30},
+        {"t": "alt", "reps": 5, "on": 1000, "off": 1000},
+        {"t": "cross", "minutes": 25}
+      ]
+    },
+    "long": {
+      "easy": [
+        {"t": "long", "km": 16},
+        {"t": "long", "km": 18},
+        {"t": "long", "km": 20}
+      ],
+      "intro": [
+        {"t": "long", "km": 18},
+        {"t": "long", "km": 20},
+        {"t": "long", "km": 20}
+      ],
+      "general": [
+        {"t": "long", "km": 17},
+        {"t": "long", "km": 20},
+        {"t": "long", "km": 20, "variant": "arytmia"},
+        {"t": "long", "km": 22}
+      ],
+      "specific": [
+        {"t": "long", "km": 18},
+        {"t": "long", "km": 22},
+        {"t": "long", "km": 22},
+        {"t": "long", "km": 22},
+        {"t": "long", "km": 24},
+        {"t": "long", "km": 24, "variant": "bnp", "segments": [[10, "easy"], [6, "steady"], [6, "half"], [2, "easy"]]}
+      ],
+      "taper": [
+        {"t": "long", "km": 15}
+      ],
+      "recovery": [
+        null,
+        {"t": "long", "km": 15}
+      ],
+      "block10k": [
+        {"t": "long", "km": 16},
+        {"t": "long", "km": 17},
+        {"t": "long", "km": 18},
+        {"t": "long", "km": 15},
+        {"t": "long", "km": 18},
+        {"t": "long", "km": 14}
+      ]
+    }
+  },
+  "fixed_weeks": {
+    "recovery_0": {
+      "mon": null,
+      "wed": {"t": "easy", "minutes": 35},
+      "thu": {"t": "easy", "minutes": 40},
+      "sat": {"t": "easy", "minutes": 40},
+      "sun": {"t": "easy", "minutes": 50}
+    },
+    "recovery_1": {
+      "tue": {"t": "easy", "minutes": 40, "strides": 6},
+      "wed": {"t": "easy", "minutes": 45},
+      "thu": {"t": "zb", "reps": 10, "on": 30, "off": 90},
+      "sat": {"t": "easy", "minutes": 45}
+    }
+  },
+  "race_weeks": {
+    "B": {
+      "-6": {"t": "gym", "note": "Lżej, aktywacja bez ciężkich nóg."},
+      "-5": {"t": "easy", "minutes": 50, "strides": 6},
+      "-4": {"t": "cont", "km": 5, "intensity": "threshold", "title": "PRÓG 5 KM"},
+      "-3": {"t": "easy", "minutes": 50},
+      "-1": {"t": "easy", "minutes": 30, "strides": 3}
+    },
+    "A": {
+      "-6": {"t": "easy", "minutes": 40},
+      "-4": {"t": "cont", "km": 5, "intensity": "threshold", "title": "PRÓG 5 KM"},
+      "-3": {"t": "easy", "minutes": 40},
+      "-1": {"t": "easy", "minutes": 25, "strides": 3}
+    }
+  },
+  "constraints": {
+    "max_quality": 2,
+    "no_hills_with_progression_long": true,
+    "long_max_share": 0.40,
+    "after_race_drop_run": true,
+    "downgrade_order": ["sat"],
+    "fit_order": ["fri", "thu", "sat"]
+  }
+}

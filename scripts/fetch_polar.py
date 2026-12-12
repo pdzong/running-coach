@@ -93,16 +93,19 @@ def fetch_details(page, days: int, refresh: bool) -> None:
 
 
 def fetch_targets(page, start: date, end: date) -> None:
-    events, targets = [], {}
+    events_by_id: dict[str, dict] = {}
+    targets: dict = {}
     day = start
     while day <= end:
         stop = min(day + timedelta(days=6), end)
         result = page.evaluate(CALENDAR_JS, {"start": day.strftime("%d.%m.%Y"), "end": stop.strftime("%d.%m.%Y")})
         if "status" in result:
             raise SystemExit(f"Polar calendar request failed for {day}: HTTP {result['status']}")
-        events += result["events"]
+        for ev in result["events"]:
+            events_by_id[event_id(ev)] = ev
         targets.update(result["targets"])
         day = stop + timedelta(days=1)
+    events = list(events_by_id.values())
 
     saved = {"events": [], "targets": {}}
     if TARGETS_FILE.exists():

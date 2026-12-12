@@ -166,10 +166,13 @@ def dismiss_cookies(page) -> None:
 def training_list_ready(page) -> bool:
     if "auth.polar.com" in page.url or "/diary/training-list" not in page.url:
         return False
-    return page.evaluate(
-        """() => [...document.querySelectorAll('input.form-control')]
-            .some((el) => /^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(el.value))"""
-    )
+    try:
+        return page.evaluate(
+            """() => [...document.querySelectorAll('input.form-control')]
+                .some((el) => /^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(el.value))"""
+        )
+    except Exception:
+        return False
 
 
 def wait_for_training_list(page, login_timeout_s: int, headless: bool) -> None:

@@ -81,6 +81,7 @@ def parse(path_str: str, timezone: str, trace_since: str) -> dict:
     session: dict = {}
     laps: list[dict] = []
     records: list[tuple] = []
+    start_gps: tuple[float, float] | None = None
     try:
         with fitdecode.FitReader(path_str, check_crc=fitdecode.CrcCheck.DISABLED) as reader:
             for frame in reader:
@@ -91,6 +92,11 @@ def parse(path_str: str, timezone: str, trace_since: str) -> dict:
                     ts = values.get("timestamp")
                     if ts is None:
                         continue
+                    if start_gps is None and values.get("position_lat") is not None and values.get("position_long") is not None:
+                        lat = values["position_lat"] * 180.0 / (2 ** 31)
+                        lon = values["position_long"] * 180.0 / (2 ** 31)
+                        if -90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0 and (lat != 0.0 or lon != 0.0):
+                            start_gps = (round(lat, 3), round(lon, 3))
                     records.append((
                         ts.timestamp(),
                         values.get("heart_rate"),
@@ -134,6 +140,8 @@ def parse(path_str: str, timezone: str, trace_since: str) -> dict:
         ],
         "best": best_segments(records) if session.get("sport") == "running" else {},
     }
+    if start_gps:
+        item["lat"], item["lon"] = start_gps
     hist: dict[int, int] = {}
     for record in records:
         if record[1]:
